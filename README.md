@@ -19,22 +19,26 @@ Full experiment log: https://wandb.ai/jiayipan/TinyZero
 
 ## Installation
 
+This repo no longer vendors veRL — it depends on the upstream package. See the
+compatibility-matrix comment block at the top of `requirements.txt` if you need
+to deviate from the documented pins.
+
 ```
-conda create -n zero python=3.9
-# install torch [or you can skip this step and let vllm install the correct version for you]
-pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
-# install vllm
-pip3 install vllm==0.6.3 # or you can install 0.5.4, 0.4.2 and 0.3.1
-pip3 install ray
+conda create -n zero python=3.10
+conda activate zero
 
-# verl
-pip install -e .
+# Install all pinned dependencies (verl==0.7.1, vllm>=0.8.5, ray>=2.41.0, …)
+pip install -r requirements.txt
 
-# flash attention 2
+# flash attention 2 (gpu)
 pip3 install flash-attn --no-build-isolation
 # quality of life
 pip install wandb IPython matplotlib
 ```
+
+> The original wandb run linked above (`wandb.ai/jiayipan/TinyZero`) was produced
+> against the previously-vendored veRL 0.1 stack. Fresh runs against upstream
+> veRL 0.7.1 may differ numerically.
 
 ## Countdown task
 

@@ -1,0 +1,25 @@
+schema: change
+name: improved-math-rewards
+description: Improve naive math equation reward scoring with partial credits, step validation, and expression evaluation
+status: drafting
+created: 2026-05-10
+artifacts:
+  proposal:
+    status: pending
+    path: proposal.md
+  usecases:
+    status: pending
+    path: usecases.md
+    depends_on: [proposal]
+  specs:
+    status: pending
+    path: specs/
+    depends_on: [usecases]
+  design:
+    status: pending
+    path: design.md
+    depends_on: [specs]
+  tasks:
+    status: pending
+    path: tasks.md
+    depends_on: [design]

@@ -1,14 +1,25 @@
+# Pinned for upstream verl 0.7.1 (see synergyspec/changes/switch-to-upstream-verl/audit.md).
+# Compatibility matrix:
+#   Python >= 3.10
+#   torch  2.x compatible with vllm >= 0.8.5 (typically torch 2.6+ on a recent CUDA)
+#   ray    >= 2.41.0 (verl core requirement)
+#   vllm   >= 0.8.5, <= 0.12.0  (verl vllm extra range)
+#   tensordict >= 0.8.0, <= 0.10.0, != 0.9.0  (verl strict range)
+#
+# When bumping verl: re-validate this matrix against upstream's pyproject.toml
+# and rerun tests/sanity/test_pins.py + the smoke training run.
+verl==0.7.1
+ray>=2.41.0
+vllm>=0.8.5,<=0.12.0
+tensordict>=0.8.0,<=0.10.0,!=0.9.0
+transformers
+flash-attn
 accelerate
 codetiming
 datasets
 dill
-flash-attn
 hydra-core
 numpy
 pandas
 pybind11
-ray
-tensordict<0.6
-transformers<4.48
-vllm<=0.6.3
 wandb
